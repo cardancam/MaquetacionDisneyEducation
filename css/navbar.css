@@ -1,0 +1,259 @@
+/* ===================================
+   NAVBAR - Disney Style
+   =================================== */
+
+.navbar {
+  background-color: #ffffff;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 40px;
+}
+
+/* ===================================
+   LOGO
+   =================================== */
+
+.navbar-logo {
+  width: 90px;
+  height: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.8;
+}
+
+/* ===================================
+   MENÚ DE NAVEGACIÓN
+   =================================== */
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  margin-left: 60px;
+  list-style: none;
+}
+
+.navbar-item {
+  color: #040714;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.42px;
+  cursor: pointer;
+  position: relative;
+  padding: 20px 16px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navbar-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background-color: #040714;
+  opacity: 0;
+  transform: scaleX(0);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.navbar-item:hover {
+  color: #040714;
+}
+
+.navbar-item:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ===================================
+   ACCIONES DEL NAVBAR
+   =================================== */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 200px;
+  height: 36px;
+  padding: 8px 40px 8px 12px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #040714;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #8c8c8c;
+}
+
+.search-input:focus {
+  border-color: #040714;
+  box-shadow: 0 0 0 1px #040714;
+}
+
+.search-button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  border: none;
+  color: #040714;
+  font-size: 16px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-button:hover {
+  opacity: 0.7;
+}
+
+.btn-login {
+  background-color: transparent;
+  color: #040714;
+  padding: 8px 16px;
+  border: 1px solid #040714;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-login:hover {
+  background-color: #040714;
+  color: #ffffff;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 1200px) {
+  .navbar-container {
+    padding: 0 30px;
+  }
+  
+  .navbar-menu {
+    margin-left: 40px;
+  }
+  
+  .navbar-item {
+    padding: 20px 12px;
+    font-size: 12px;
+  }
+  
+  .navbar-item::after {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+  
+  .navbar-menu {
+    margin-left: 30px;
+    gap: 0;
+  }
+  
+  .navbar-item {
+    padding: 20px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  
+  .navbar-item::after {
+    left: 10px;
+    right: 10px;
+  }
+  
+  .navbar-actions {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 15px;
+    height: 50px;
+  }
+  
+  .navbar-logo {
+    width: 70px;
+  }
+  
+  .navbar-menu {
+    display: none;
+  }
+  
+  .navbar-actions {
+    gap: 10px;
+  }
+  
+  .search-container {
+    display: none;
+  }
+  
+  .btn-login {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 0 10px;
+  }
+  
+  .navbar-logo {
+    width: 60px;
+  }
+  
+  .btn-login {
+    padding: 5px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
